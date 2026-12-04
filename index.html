@@ -487,8 +487,6 @@
           <input type="text" id="in-project-name" placeholder="" oninput="setMeta('projectName', this.value)" />
         </div>
 
-        <div class="summary-lines" id="summary-lines"></div>
-
         <div class="summary-modifiers">
           <label class="mod-check">
             <input type="checkbox" id="in-express" onchange="setGlobalOption('express', this.checked)" />
@@ -499,12 +497,27 @@
             <label for="in-discount" data-i18n="discountLabel">Пакетна отстъпка (%)</label>
             <input type="number" min="0" max="50" id="in-discount" value="0" oninput="setGlobalOption('discountPct', this.value)" />
           </div>
+          <p class="mod-note" data-i18n="modifiersNote">Експресът и отстъпката се прилагат към всяка сума поотделно.</p>
         </div>
 
-        <div class="grand-total-box">
-          <div class="gt-label" data-i18n="totalLabel">Общо</div>
-          <div class="gt-value" id="grand-total">0 €</div>
-          <div class="gt-split" id="total-split"></div>
+        <div class="summary-block" id="video-block">
+          <h3 class="block-title" data-i18n="videoSumTitle">Видео — отделна сума</h3>
+          <div class="summary-lines" id="video-summary-lines"></div>
+          <div class="grand-total-box">
+            <div class="gt-label" data-i18n="videoTotalLabel">Общо за видеото</div>
+            <div class="gt-value" id="video-total">0 €</div>
+            <div class="gt-split" id="video-split"></div>
+          </div>
+        </div>
+
+        <div class="summary-block" id="other-block">
+          <h3 class="block-title" data-i18n="otherSumTitle">Останали услуги</h3>
+          <div class="summary-lines" id="summary-lines"></div>
+          <div class="grand-total-box">
+            <div class="gt-label" data-i18n="totalLabel">Общо (без видео)</div>
+            <div class="gt-value" id="grand-total">0 €</div>
+            <div class="gt-split" id="total-split"></div>
+          </div>
         </div>
 
         <div class="message-box">

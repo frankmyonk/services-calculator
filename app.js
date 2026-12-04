@@ -79,7 +79,14 @@ const I18N = {
     projectPlaceholder: 'Име на проект / фирма (по избор)',
     expressLabel: 'Експресна изработка (<48–72ч, +20%)',
     discountLabel: 'Пакетна отстъпка (%)',
-    totalLabel: 'Общо',
+    totalLabel: 'Общо (без видео)',
+    videoSumTitle: 'Видео — отделна сума',
+    videoTotalLabel: 'Общо за видеото',
+    otherSumTitle: 'Останали услуги',
+    modifiersNote: 'Експресът и отстъпката се прилагат към всяка сума поотделно.',
+    sumEmptyVideo: 'Няма избрано видео.',
+    msgVideoTotal: (t) => `Видео — общо: ${t} нето`,
+    msgOtherTotal: (t) => `Останали услуги — общо: ${t} нето`,
     msgTitle: 'Готово съобщение до клиента',
     copyBtn: 'Копирай',
     copiedToast: 'Копирано в клипборда!',
@@ -226,7 +233,14 @@ const I18N = {
     projectPlaceholder: 'Project / company (optional)',
     expressLabel: 'Express turnaround (<48–72h, +20%)',
     discountLabel: 'Package discount (%)',
-    totalLabel: 'Total',
+    totalLabel: 'Total (excl. video)',
+    videoSumTitle: 'Video — separate quote',
+    videoTotalLabel: 'Video total',
+    otherSumTitle: 'Other services',
+    modifiersNote: 'Express and discount apply to each total separately.',
+    sumEmptyVideo: 'No video selected.',
+    msgVideoTotal: (t) => `Video total: ${t} net`,
+    msgOtherTotal: (t) => `Other services total: ${t} net`,
     msgTitle: 'Ready-to-send client message',
     copyBtn: 'Copy',
     copiedToast: 'Copied to clipboard!',
@@ -373,7 +387,14 @@ const I18N = {
     projectPlaceholder: 'Projekt / firma (opcjonalnie)',
     expressLabel: 'Tryb pilny Express (<48–72h, +20%)',
     discountLabel: 'Rabat pakietowy (%)',
-    totalLabel: 'Razem',
+    totalLabel: 'Razem (bez wideo)',
+    videoSumTitle: 'Wideo — osobna wycena',
+    videoTotalLabel: 'Razem wideo',
+    otherSumTitle: 'Pozostałe usługi',
+    modifiersNote: 'Express i rabat naliczane są osobno do każdej kwoty.',
+    sumEmptyVideo: 'Nie wybrano wideo.',
+    msgVideoTotal: (t) => `Wideo razem: ${t} netto`,
+    msgOtherTotal: (t) => `Pozostałe usługi razem: ${t} netto`,
     msgTitle: 'Gotowa wiadomość do klienta',
     copyBtn: 'Kopiuj',
     copiedToast: 'Skopiowano do schowka!',
@@ -539,29 +560,34 @@ function computeQuote(s) {
   const standaloneSimpleRef = cItems * Math.round(30 * cm);
   const campaignSavings = Math.max(0, standaloneSimpleRef - campaignTotal);
 
-  const subtotal = videoTotal + webTotal + brochureTotal + adsTotal + campaignTotal;
-  const expressFee = s.express ? Math.round(subtotal * 0.20) : 0;
-  const beforeDiscount = subtotal + expressFee;
+  // Video is quoted separately: its own subtotal, express fee, discount and total.
   const discPct = Math.min(50, Math.max(0, parseFloat(s.discountPct) || 0));
-  const discountAmt = discPct > 0 ? Math.round(beforeDiscount * (discPct / 100)) : 0;
-  const grandTotal = Math.max(0, beforeDiscount - discountAmt);
-  const deposit50 = Math.round(grandTotal * 0.5);
-  const final50 = grandTotal - deposit50;
+  const settle = (subtotal) => {
+    const expressFee = s.express ? Math.round(subtotal * 0.20) : 0;
+    const beforeDiscount = subtotal + expressFee;
+    const discountAmt = discPct > 0 ? Math.round(beforeDiscount * (discPct / 100)) : 0;
+    const grandTotal = Math.max(0, beforeDiscount - discountAmt);
+    const deposit50 = Math.round(grandTotal * 0.5);
+    return { subtotal, expressFee, discountAmt, grandTotal, deposit50, final50: grandTotal - deposit50 };
+  };
+  const videoPay = settle(videoTotal);
+  const otherPay = settle(webTotal + brochureTotal + adsTotal + campaignTotal);
 
   return {
-    video: { vm, aiRate, singleBase, singleFinal, pkgStdFinal, pkgAIFinal, total: videoTotal },
+    video: { vm, aiRate, singleBase, singleFinal, pkgStdFinal, pkgAIFinal, total: videoTotal, pay: videoPay },
     web: { wm, fpFinal, subFinal, sfxFinal, total: webTotal, active: webActive },
     brochure: { bm, ...bCalc, total: brochureTotal },
     ads: { am, total: adsTotal },
     campaign: { cm, cItems, cMaster, cRate, total: campaignTotal, unitEff: campaignUnitEff, standaloneSimpleRef, savings: campaignSavings },
-    subtotal, expressFee, discPct, discountAmt, grandTotal, deposit50, final50
+    other: otherPay,
+    discPct
   };
 }
 
 function buildClientMessage(s, q) {
   const dict = t();
   const lines = [];
-  const hasAny = q.grandTotal > 0 || (q.web.active && s.web.logoGratis);
+  const hasAny = q.video.pay.grandTotal > 0 || q.other.grandTotal > 0 || (q.web.active && s.web.logoGratis);
   if (!hasAny) return dict.msgEmpty;
 
   lines.push(dict.msgGreeting(s.clientName.trim()));
@@ -579,6 +605,11 @@ function buildClientMessage(s, q) {
     if (s.video.pkgReady > 0) parts.push(dict.msgVidReady(s.video.pkgReady));
     if (s.video.pkgAI > 0) parts.push(dict.msgVidAI(s.video.pkgAI));
     lines.push(`• ${dict.sumVideo} (${parts.join(', ')}): ${fmtEur(q.video.total)}`);
+    if (q.video.pay.expressFee > 0) lines.push(dict.msgExpressLine(fmtEur(q.video.pay.expressFee)));
+    if (q.video.pay.discountAmt > 0) lines.push(dict.msgDiscountLine(q.discPct, fmtEur(q.video.pay.discountAmt)));
+    lines.push(dict.msgVideoTotal(fmtEur(q.video.pay.grandTotal)));
+    if (q.video.pay.grandTotal >= 300) lines.push(dict.msgSplit(fmtEur(q.video.pay.deposit50), fmtEur(q.video.pay.final50)));
+    lines.push('');
   }
 
   if (q.web.active) {
@@ -607,13 +638,11 @@ function buildClientMessage(s, q) {
     lines.push(dict.msgCampaignLine(q.campaign.cItems, fmtUnit(q.campaign.unitEff), fmtEur(q.campaign.total)));
   }
 
-  if (q.expressFee > 0) lines.push(dict.msgExpressLine(fmtEur(q.expressFee)));
-  if (q.discountAmt > 0) lines.push(dict.msgDiscountLine(q.discPct, fmtEur(q.discountAmt)));
-
-  lines.push('');
-  lines.push(dict.msgTotal(fmtEur(q.grandTotal)));
-  if (q.grandTotal >= 300) {
-    lines.push(dict.msgSplit(fmtEur(q.deposit50), fmtEur(q.final50)));
+  if (q.other.grandTotal > 0 || (q.web.active && s.web.logoGratis)) {
+    if (q.other.expressFee > 0) lines.push(dict.msgExpressLine(fmtEur(q.other.expressFee)));
+    if (q.other.discountAmt > 0) lines.push(dict.msgDiscountLine(q.discPct, fmtEur(q.other.discountAmt)));
+    lines.push(q.video.total > 0 ? dict.msgOtherTotal(fmtEur(q.other.grandTotal)) : dict.msgTotal(fmtEur(q.other.grandTotal)));
+    if (q.other.grandTotal >= 300) lines.push(dict.msgSplit(fmtEur(q.other.deposit50), fmtEur(q.other.final50)));
   }
   lines.push('');
   lines.push(dict.msgOutro);
@@ -728,10 +757,25 @@ function render() {
     buttons[2].classList.toggle('active', state[mod].diff === 1.5);
   });
 
-  // Summary lines
+  // Summary lines: video is a separate quote, everything else is summed apart
+  const settleLines = (pay) => {
+    const out = [];
+    if (pay.expressFee > 0) out.push(`<div class="sum-line muted"><span>${dict.sumExpress}</span><strong>+${fmtEur(pay.expressFee)}</strong></div>`);
+    if (pay.discountAmt > 0) out.push(`<div class="sum-line gratis"><span>${dict.sumDiscount(q.discPct)}</span><strong>−${fmtEur(pay.discountAmt)}</strong></div>`);
+    return out;
+  };
+
+  const vidHtml = [];
+  if (q.video.total > 0) {
+    vidHtml.push(`<div class="sum-line"><span>${dict.sumVideo} (×${q.video.vm})</span><strong>${fmtEur(q.video.total)}</strong></div>`);
+    vidHtml.push(...settleLines(q.video.pay));
+  }
+  document.getElementById('video-summary-lines').innerHTML = vidHtml.length ? vidHtml.join('') : `<div class="sum-empty">${dict.sumEmptyVideo}</div>`;
+  document.getElementById('video-total').textContent = fmtEur(q.video.pay.grandTotal);
+  document.getElementById('video-split').textContent = q.video.pay.grandTotal > 0 ? dict.splitText(fmtEur(q.video.pay.deposit50), fmtEur(q.video.pay.final50)) : '';
+
   const sumEl = document.getElementById('summary-lines');
   const itemsHtml = [];
-  if (q.video.total > 0) itemsHtml.push(`<div class="sum-line"><span>${dict.sumVideo} (×${q.video.vm})</span><strong>${fmtEur(q.video.total)}</strong></div>`);
   if (q.web.active) {
     itemsHtml.push(`<div class="sum-line"><span>${dict.sumWeb} (×${q.web.wm})</span><strong>${fmtEur(q.web.total)}</strong></div>`);
     if (state.web.logoGratis) itemsHtml.push(`<div class="sum-line gratis"><span>${dict.sumLogo}</span><strong>${dict.sumGratis}</strong></div>`);
@@ -739,13 +783,12 @@ function render() {
   if (state.brochure.enabled) itemsHtml.push(`<div class="sum-line"><span>${dict.sumBrochure(q.brochure.P, state.brochure.cover)} (×${q.brochure.bm})</span><strong>${fmtEur(q.brochure.total)}</strong></div>`);
   if (q.ads.total > 0) itemsHtml.push(`<div class="sum-line"><span>${dict.sumAds} (×${q.ads.am})</span><strong>${fmtEur(q.ads.total)}</strong></div>`);
   if (state.campaign.enabled) itemsHtml.push(`<div class="sum-line"><span>${dict.sumCampaign(q.campaign.cItems)} (×${q.campaign.cm})</span><strong>${fmtEur(q.campaign.total)}</strong></div>`);
-  if (q.expressFee > 0) itemsHtml.push(`<div class="sum-line muted"><span>${dict.sumExpress}</span><strong>+${fmtEur(q.expressFee)}</strong></div>`);
-  if (q.discountAmt > 0) itemsHtml.push(`<div class="sum-line gratis"><span>${dict.sumDiscount(q.discPct)}</span><strong>−${fmtEur(q.discountAmt)}</strong></div>`);
+  if (q.other.subtotal > 0) itemsHtml.push(...settleLines(q.other));
 
   sumEl.innerHTML = itemsHtml.length ? itemsHtml.join('') : `<div class="sum-empty">${dict.sumEmpty}</div>`;
 
-  document.getElementById('grand-total').textContent = fmtEur(q.grandTotal);
-  document.getElementById('total-split').textContent = dict.splitText(fmtEur(q.deposit50), fmtEur(q.final50));
+  document.getElementById('grand-total').textContent = fmtEur(q.other.grandTotal);
+  document.getElementById('total-split').textContent = q.other.grandTotal > 0 ? dict.splitText(fmtEur(q.other.deposit50), fmtEur(q.other.final50)) : '';
   document.getElementById('msg-output').value = buildClientMessage(state, q);
 }
 

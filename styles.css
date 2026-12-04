@@ -988,3 +988,16 @@ html, body {
   .main-grid { grid-template-columns: 1fr 1fr; }
   .card, .summary-card { box-shadow: none; border-color: #ccc; break-inside: avoid; }
 }
+
+/* Video quote is shown apart from the other services */
+.summary-block { margin-top: 14px; }
+.summary-block .block-title {
+  margin: 0 0 8px;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 700;
+}
+.summary-block .grand-total-box { margin-bottom: 4px; }
+.mod-note { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
