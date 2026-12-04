@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="bg" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калкулатор за креативни услуги | Services Pricing Calculator</title>
+  <meta name="description" content="Интерактивен многоезичен (BG / EN / PL) калкулатор за офериране на видео монтаж, уеб дизайн, брошури, рекламни материали и кампании в EUR." />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M18 22h28M18 32h18M18 42h12' stroke='%2338BDF8' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='44' cy='40' r='7' fill='%232563EB'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">€</div>
+        <div>
+          <h1 data-i18n="appTitle">Калкулатор за услуги</h1>
+          <p data-i18n="appSubtitle">Видео · Уебсайт · Брошури · Реклама · Кампании (EUR)</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn active" data-lang="bg" onclick="setLang('bg')">BG</button>
+          <button type="button" class="lang-btn" data-lang="en" onclick="setLang('en')">EN</button>
+          <button type="button" class="lang-btn" data-lang="pl" onclick="setLang('pl')">PL</button>
+        </div>
+        <button type="button" class="icon-btn" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme">
+          <span id="theme-icon">☾</span>
+        </button>
+        <button type="button" class="btn-ghost-top" onclick="copyShareLink()" id="btn-share">
+          <span data-i18n="shareLink">Сподели линк</span>
+        </button>
+        <button type="button" class="btn-ghost-top" onclick="window.print()">
+          <span data-i18n="printPdf">PDF / Печат</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tabs-bar" aria-label="Views">
+    <div class="tab-group">
+      <button type="button" class="tab-btn active" id="tab-calc" onclick="switchTab('calc')" data-i18n="tabCalc">Калкулатор</button>
+      <button type="button" class="tab-btn" id="tab-rules" onclick="switchTab('rules')" data-i18n="tabRules">Ценоразпис и правила</button>
+    </div>
+
+    <div class="presets-bar">
+      <span class="presets-label" data-i18n="presetsLabel">Бързи шаблони:</span>
+      <button type="button" class="preset-chip" onclick="applyPreset('starter')" data-i18n="presetStarter">Видео + Социални</button>
+      <button type="button" class="preset-chip" onclick="applyPreset('webVideo')" data-i18n="presetWebVideo">Уебсайт + Видео</button>
+      <button type="button" class="preset-chip" onclick="applyPreset('brochure20')" data-i18n="presetBrochure">Брошура 20 стр.</button>
+      <button type="button" class="preset-chip" onclick="applyPreset('campaign25')" data-i18n="presetCampaign">Кампания 25 поз.</button>
+      <button type="button" class="preset-chip danger" onclick="applyPreset('reset')" data-i18n="presetReset">Изчисти</button>
+    </div>
+  </nav>
+
+  <!-- VIEW 1: CALCULATOR -->
+  <main class="main-grid" id="view-calc">
+    <div class="modules-col">
+
+      <!-- Global Complexity Card -->
+      <section class="card global-diff-card">
+        <div class="card-head">
+          <div>
+            <h2 data-i18n="globalDiffTitle">Ниво на сложност на проекта</h2>
+            <p class="card-desc" data-i18n="globalDiffDesc">Прилага се глобално към всички модули (всеки модул може да се променя и индивидуално).</p>
+          </div>
+          <span class="badge-accent" id="global-diff-badge">×1.00</span>
+        </div>
+        <div class="diff-grid" id="global-diff-group">
+          <button type="button" class="diff-card active" data-val="1" onclick="setGlobalDiff(1)">
+            <div class="diff-top">
+              <strong data-i18n="diff1Title">Ниво 1 · Стандарт</strong>
+              <span class="diff-mult">×1.00</span>
+            </div>
+            <p data-i18n="diff1Desc">Готови, подредени материали, чисти текстове и ясен бриф.</p>
+          </button>
+          <button type="button" class="diff-card" data-val="1.25" onclick="setGlobalDiff(1.25)">
+            <div class="diff-top">
+              <strong data-i18n="diff2Title">Ниво 2 · Повишено</strong>
+              <span class="diff-mult">×1.25</span>
+            </div>
+            <p data-i18n="diff2Desc">Обработка/изрязване на снимки, корекция на данни, таблици.</p>
+          </button>
+          <button type="button" class="diff-card" data-val="1.5" onclick="setGlobalDiff(1.5)">
+            <div class="diff-top">
+              <strong data-i18n="diff3Title">Ниво 3 · Висока сложност</strong>
+              <span class="diff-mult">×1.50</span>
+            </div>
+            <p data-i18n="diff3Desc">Липсващи материали, ретуш, сложни AI сцени, нестандартно оформление.</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- MODULE 1: VIDEO -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="mod-num">01</span>
+            <div>
+              <h2 data-i18n="mod1Title">Видео и монтаж</h2>
+              <p class="card-desc" data-i18n="mod1Desc">Единични клипове за брандиране или мултиформатни пакети (15s, 30s, 60s, 3 min).</p>
+            </div>
+          </div>
+          <div class="card-head-right">
+            <div class="mini-diff" data-mod="video">
+              <button type="button" class="active" onclick="setModDiff('video', 1)">×1</button>
+              <button type="button" onclick="setModDiff('video', 1.25)">×1.25</button>
+              <button type="button" onclick="setModDiff('video', 1.5)">×1.5</button>
+            </div>
+            <span class="mod-pill" id="mod-total-video">0 €</span>
+          </div>
+        </div>
+
+        <div class="sub-label" data-i18n="vidSingleHeading">Единични видеа — готов материал за брандиране (извън пакет)</div>
+        <div class="rows">
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vid15">Клип 15 сек.</strong>
+              <span class="rate-tag" id="rate-v15">30 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','s15',-1)">−</button>
+              <input type="number" min="0" id="in-v-s15" value="0" oninput="setVal('video','s15',this.value)" />
+              <button type="button" onclick="step('video','s15',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vid30">Клип 30 сек.</strong>
+              <span class="rate-tag" id="rate-v30">40 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','s30',-1)">−</button>
+              <input type="number" min="0" id="in-v-s30" value="0" oninput="setVal('video','s30',this.value)" />
+              <button type="button" onclick="step('video','s30',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vid60">Клип 60 сек.</strong>
+              <span class="rate-tag" id="rate-v60">50 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','s60',-1)">−</button>
+              <input type="number" min="0" id="in-v-s60" value="0" oninput="setVal('video','s60',this.value)" />
+              <button type="button" onclick="step('video','s60',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vid180">Видео 3 мин.</strong>
+              <span class="rate-tag" id="rate-v180">100 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','s180',-1)">−</button>
+              <input type="number" min="0" id="in-v-s180" value="0" oninput="setVal('video','s180',this.value)" />
+              <button type="button" onclick="step('video','s180',1)">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint-box hidden" id="video-opt-hint"></div>
+
+        <div class="sub-label" data-i18n="vidPkgHeading">Мултиформатни пакети (1 проект → всички формати)</div>
+        <div class="rows">
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vidPkgReformat">Преформатиране на 1 готово видео за всички формати</strong>
+              <span class="rate-tag" id="rate-vref">60 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','pkgReformat',-1)">−</button>
+              <input type="number" min="0" id="in-v-pkgReformat" value="0" oninput="setVal('video','pkgReformat',this.value)" />
+              <button type="button" onclick="step('video','pkgReformat',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vidPkgReady">Монтаж от нулата от готов footage (брандинг + всички формати)</strong>
+              <span class="rate-tag" id="rate-vready">100 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','pkgReady',-1)">−</button>
+              <input type="number" min="0" id="in-v-pkgReady" value="0" oninput="setVal('video','pkgReady',this.value)" />
+              <button type="button" onclick="step('video','pkgReady',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="vidPkgAI">Продукция от нулата с AI footage (всички формати)</strong>
+              <span class="rate-tag" id="rate-vai">160 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('video','pkgAI',-1)">−</button>
+              <input type="number" min="0" id="in-v-pkgAI" value="0" oninput="setVal('video','pkgAI',this.value)" />
+              <button type="button" onclick="step('video','pkgAI',1)">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 2: WEBSITE & LOGO -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="mod-num">02</span>
+            <div>
+              <h2 data-i18n="mod2Title">Уебсайт и лого</h2>
+              <p class="card-desc" data-i18n="mod2Desc">Освежаване на функционалност и визия на сайт + бонус освежаване на лого.</p>
+            </div>
+          </div>
+          <div class="card-head-right">
+            <div class="mini-diff" data-mod="web">
+              <button type="button" class="active" onclick="setModDiff('web', 1)">×1</button>
+              <button type="button" onclick="setModDiff('web', 1.25)">×1.25</button>
+              <button type="button" onclick="setModDiff('web', 1.5)">×1.5</button>
+            </div>
+            <span class="mod-pill" id="mod-total-web">0 €</span>
+          </div>
+        </div>
+
+        <div class="rows">
+          <label class="row toggle-row">
+            <div class="row-info">
+              <strong data-i18n="webFrontpage">Начална страница (Frontpage)</strong>
+              <span class="rate-tag" id="rate-wfp">100 €</span>
+            </div>
+            <input type="checkbox" class="switch" id="in-w-frontpage" onchange="setBool('web','frontpage',this.checked)" />
+          </label>
+
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="webSubpages">Подстраници (брой)</strong>
+              <span class="rate-tag" id="rate-wsub">30 € / бр.</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('web','subpages',-1)">−</button>
+              <input type="number" min="0" id="in-w-subpages" value="0" oninput="setVal('web','subpages',this.value)" />
+              <button type="button" onclick="step('web','subpages',1)">+</button>
+            </div>
+          </div>
+
+          <label class="row toggle-row">
+            <div class="row-info">
+              <strong data-i18n="webSfx">Специални ефекти / анимации (по избор)</strong>
+              <span class="rate-tag">+20 €</span>
+            </div>
+            <input type="checkbox" class="switch" id="in-w-sfx" onchange="setBool('web','sfx',this.checked)" />
+          </label>
+
+          <label class="row toggle-row gratis-row">
+            <div class="row-info">
+              <strong data-i18n="webLogoGratis">Освежаване / подобряване на лого (при съгласие на клиента)</strong>
+              <span class="rate-tag gratis-tag" data-i18n="gratisTag">0 € БЕЗПЛАТНО</span>
+            </div>
+            <input type="checkbox" class="switch" id="in-w-logoGratis" checked onchange="setBool('web','logoGratis',this.checked)" />
+          </label>
+        </div>
+      </section>
+
+      <!-- MODULE 3: BROCHURES & PRESENTATIONS -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="mod-num">03</span>
+            <div>
+              <h2 data-i18n="mod3Title">Брошури и презентации</h2>
+              <p class="card-desc" data-i18n="mod3Desc">От готови материали: прагове 2 стр., до 8 стр., до 20 стр. и над 20 стр.</p>
+            </div>
+          </div>
+          <div class="card-head-right">
+            <div class="mini-diff" data-mod="brochure">
+              <button type="button" class="active" onclick="setModDiff('brochure', 1)">×1</button>
+              <button type="button" onclick="setModDiff('brochure', 1.25)">×1.25</button>
+              <button type="button" onclick="setModDiff('brochure', 1.5)">×1.5</button>
+            </div>
+            <span class="mod-pill" id="mod-total-brochure">0 €</span>
+          </div>
+        </div>
+
+        <label class="row toggle-row enable-row">
+          <div class="row-info">
+            <strong data-i18n="brochureEnable">Включи брошура / презентация в офертата</strong>
+          </div>
+          <input type="checkbox" class="switch" id="in-b-enabled" onchange="setBool('brochure','enabled',this.checked)" />
+        </label>
+
+        <div id="brochure-controls" class="disabled-area">
+          <div class="rows">
+            <div class="row">
+              <div class="row-info">
+                <strong data-i18n="brochurePages">Брой страници / слайдове</strong>
+                <div class="quick-chips">
+                  <button type="button" onclick="quickBrochure(2)">2</button>
+                  <button type="button" onclick="quickBrochure(8)">8</button>
+                  <button type="button" onclick="quickBrochure(16)">16</button>
+                  <button type="button" onclick="quickBrochure(20)">20</button>
+                  <button type="button" onclick="quickBrochure(32)">32</button>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" onclick="stepBrochurePages(-1)">−</button>
+                <input type="number" min="2" id="in-b-pages" value="20" oninput="setBrochurePages(this.value)" />
+                <button type="button" onclick="stepBrochurePages(1)">+</button>
+              </div>
+            </div>
+
+            <div class="tier-banner" id="brochure-tier-label"></div>
+
+            <div class="row hidden" id="row-b-midmode">
+              <div class="row-info">
+                <strong data-i18n="brochureMidMode">Режим на изчисление (9–20 стр.)</strong>
+              </div>
+              <div class="seg-control">
+                <button type="button" id="btn-mid-tier" class="active" onclick="setBrochureMidMode('tier')" data-i18n="brochureMidTier">Праг 160 €</button>
+                <button type="button" id="btn-mid-linear" onclick="setBrochureMidMode('linear')" data-i18n="brochureMidLinear">Плавно (+5 €/стр.)</button>
+              </div>
+            </div>
+
+            <div class="row hidden" id="row-b-extra">
+              <div class="row-info">
+                <strong data-i18n="brochureExtraGfx">Допълнителни страници над 20 с графика (+7 €/стр.)</strong>
+                <small class="muted-note" id="extra-pages-split"></small>
+              </div>
+              <div class="stepper">
+                <button type="button" onclick="stepExtraGfx(-1)">−</button>
+                <input type="number" min="0" id="in-b-extragfx" value="0" oninput="setExtraGfx(this.value)" />
+                <button type="button" onclick="stepExtraGfx(1)">+</button>
+              </div>
+            </div>
+
+            <label class="row toggle-row">
+              <div class="row-info">
+                <strong data-i18n="brochureCover">Отделна графика за корица</strong>
+                <span class="rate-tag" id="rate-bcover">+60 €</span>
+              </div>
+              <input type="checkbox" class="switch" id="in-b-cover" checked onchange="setBool('brochure','cover',this.checked)" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 4: ADVERTISING VISUALS -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="mod-num">04</span>
+            <div>
+              <h2 data-i18n="mod4Title">Рекламни материали и социални мрежи</h2>
+              <p class="card-desc" data-i18n="mod4Desc">Плакати, банери, печатни и онлайн реклами (единични или мини-пакет).</p>
+            </div>
+          </div>
+          <div class="card-head-right">
+            <div class="mini-diff" data-mod="ads">
+              <button type="button" class="active" onclick="setModDiff('ads', 1)">×1</button>
+              <button type="button" onclick="setModDiff('ads', 1.25)">×1.25</button>
+              <button type="button" onclick="setModDiff('ads', 1.5)">×1.5</button>
+            </div>
+            <span class="mod-pill" id="mod-total-ads">0 €</span>
+          </div>
+        </div>
+
+        <div class="rows">
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="adsSimple">Единична графика / социален пост / банер</strong>
+              <span class="rate-tag" id="rate-a-simple">30 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('ads','simple',-1)">−</button>
+              <input type="number" min="0" id="in-a-simple" value="0" oninput="setVal('ads','simple',this.value)" />
+              <button type="button" onclick="step('ads','simple',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="adsStandard">Плакат / печатна реклама / Key Visual</strong>
+              <span class="rate-tag" id="rate-a-std">60 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('ads','standard',-1)">−</button>
+              <input type="number" min="0" id="in-a-standard" value="0" oninput="setVal('ads','standard',this.value)" />
+              <button type="button" onclick="step('ads','standard',1)">+</button>
+            </div>
+          </div>
+          <div class="row">
+            <div class="row-info">
+              <strong data-i18n="adsPack8">Пакет визии по 1 тема (до 8 формата/размера)</strong>
+              <span class="rate-tag" id="rate-a-pack">100 €</span>
+            </div>
+            <div class="stepper">
+              <button type="button" onclick="step('ads','pack8',-1)">−</button>
+              <input type="number" min="0" id="in-a-pack8" value="0" oninput="setVal('ads','pack8',this.value)" />
+              <button type="button" onclick="step('ads','pack8',1)">+</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 5: CAMPAIGNS -->
+      <section class="card">
+        <div class="card-head">
+          <div class="card-title-wrap">
+            <span class="mod-num">05</span>
+            <div>
+              <h2 data-i18n="mod5Title">Цялостни кампании (20–30 позиции)</h2>
+              <p class="card-desc" data-i18n="mod5Desc">Ефект от мащаба: 1 Master шаблон + изгодно адаптиране на всяка позиция.</p>
+            </div>
+          </div>
+          <div class="card-head-right">
+            <div class="mini-diff" data-mod="campaign">
+              <button type="button" class="active" onclick="setModDiff('campaign', 1)">×1</button>
+              <button type="button" onclick="setModDiff('campaign', 1.25)">×1.25</button>
+              <button type="button" onclick="setModDiff('campaign', 1.5)">×1.5</button>
+            </div>
+            <span class="mod-pill" id="mod-total-campaign">0 €</span>
+          </div>
+        </div>
+
+        <label class="row toggle-row enable-row">
+          <div class="row-info">
+            <strong data-i18n="campaignEnable">Включи серийна кампания в офертата</strong>
+          </div>
+          <input type="checkbox" class="switch" id="in-c-enabled" onchange="setBool('campaign','enabled',this.checked)" />
+        </label>
+
+        <div id="campaign-controls" class="disabled-area">
+          <div class="rows">
+            <div class="row">
+              <div class="row-info">
+                <strong data-i18n="campaignItems">Брой позиции в кампанията</strong>
+                <div class="quick-chips">
+                  <button type="button" onclick="quickCampaign(20)">20</button>
+                  <button type="button" onclick="quickCampaign(25)">25</button>
+                  <button type="button" onclick="quickCampaign(30)">30</button>
+                </div>
+              </div>
+              <div class="stepper">
+                <button type="button" onclick="step('campaign','items',-1,1)">−</button>
+                <input type="number" min="1" id="in-c-items" value="25" oninput="setVal('campaign','items',this.value,1)" />
+                <button type="button" onclick="step('campaign','items',1,1)">+</button>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="row-info">
+                <strong data-i18n="campaignMaster">Master шаблон (EUR)</strong>
+                <div class="quick-chips">
+                  <button type="button" onclick="setCampaignMaster(60)">60 €</button>
+                  <button type="button" onclick="setCampaignMaster(100)">100 €</button>
+                  <button type="button" onclick="setCampaignMaster(160)">160 €</button>
+                </div>
+              </div>
+              <input type="number" class="num-input" min="0" id="in-c-master" value="100" oninput="setCampaignMaster(this.value, true)" />
+            </div>
+
+            <div class="row">
+              <div class="row-info">
+                <strong data-i18n="campaignRate">Цена на адаптация / позиция (EUR)</strong>
+                <div class="quick-chips">
+                  <button type="button" onclick="setCampaignRate(7)">7 €</button>
+                  <button type="button" onclick="setCampaignRate(12)">12 €</button>
+                  <button type="button" onclick="setCampaignRate(15)">15 €</button>
+                </div>
+              </div>
+              <input type="number" class="num-input" min="0" id="in-c-rate" value="12" oninput="setCampaignRate(this.value, true)" />
+            </div>
+
+            <div class="info-banner" id="campaign-metrics"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- RIGHT COLUMN: STICKY SUMMARY -->
+    <aside class="summary-col">
+      <div class="summary-card">
+        <div class="summary-head">
+          <h2 data-i18n="summaryTitle">Обобщение на офертата</h2>
+          <span class="net-badge" data-i18n="netEur">EUR нето</span>
+        </div>
+
+        <div class="client-fields">
+          <input type="text" id="in-client-name" placeholder="" oninput="setMeta('clientName', this.value)" />
+          <input type="text" id="in-project-name" placeholder="" oninput="setMeta('projectName', this.value)" />
+        </div>
+
+        <div class="summary-lines" id="summary-lines"></div>
+
+        <div class="summary-modifiers">
+          <label class="mod-check">
+            <input type="checkbox" id="in-express" onchange="setGlobalOption('express', this.checked)" />
+            <span data-i18n="expressLabel">Експресна изработка (&lt;48–72ч, +20%)</span>
+          </label>
+
+          <div class="discount-row">
+            <label for="in-discount" data-i18n="discountLabel">Пакетна отстъпка (%)</label>
+            <input type="number" min="0" max="50" id="in-discount" value="0" oninput="setGlobalOption('discountPct', this.value)" />
+          </div>
+        </div>
+
+        <div class="grand-total-box">
+          <div class="gt-label" data-i18n="totalLabel">Общо</div>
+          <div class="gt-value" id="grand-total">0 €</div>
+          <div class="gt-split" id="total-split"></div>
+        </div>
+
+        <div class="message-box">
+          <div class="msg-head">
+            <span data-i18n="msgTitle">Готово съобщение до клиента</span>
+            <button type="button" class="btn-primary-sm" id="btn-copy-msg" onclick="copyMessage()" data-i18n="copyBtn">Копирай</button>
+          </div>
+          <textarea id="msg-output" rows="11" readonly></textarea>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- VIEW 2: PRICING RULES & METHODOLOGY -->
+  <section class="rules-container hidden" id="view-rules">
+    <div class="card rules-card" id="rules-content"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span data-i18n="footerNote">Всички суми са в EUR (нето). Окончателната оферта се потвърждава след преглед на изходните материали.</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
