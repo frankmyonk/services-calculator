@@ -16,7 +16,7 @@ const I18N = {
   bg: {
     locale: 'bg-BG',
     appTitle: 'Калкулатор за услуги',
-    appSubtitle: 'Видео · Уебсайт · Брошури · Реклама · Кампании (EUR)',
+    appSubtitle: 'Видео · Социални мрежи · Уеб страници · Принт (EUR)',
     shareLink: 'Сподели линк',
     printPdf: 'PDF / Печат',
     tabCalc: 'Калкулатор',
@@ -62,8 +62,8 @@ const I18N = {
     brochureMidLinear: 'Плавно (+5 €/стр.)',
     brochureExtraGfx: 'Допълнителни страници над 20 с графика (+7 €/стр.)',
     brochureCover: 'Отделна графика за корица',
-    mod4Title: 'Рекламни материали и социални мрежи',
-    mod4Desc: 'Плакати, банери, печатни и онлайн реклами (единични или мини-пакет).',
+    mod4Title: 'Социални графики',
+    mod4Desc: 'Единични графики, банери и пакети визии за социалните мрежи.',
     adsSimple: 'Единична графика / социален пост / банер',
     adsStandard: 'Плакат / печатна реклама / Key Visual',
     adsPack8: 'Пакет визии по 1 тема (до 8 формата/размера)',
@@ -79,14 +79,11 @@ const I18N = {
     projectPlaceholder: 'Име на проект / фирма (по избор)',
     expressLabel: 'Експресна изработка (<48–72ч, +20%)',
     discountLabel: 'Пакетна отстъпка (%)',
-    totalLabel: 'Общо (без видео)',
-    videoSumTitle: 'Видео — отделна сума',
-    videoTotalLabel: 'Общо за видеото',
+    totalLabel: 'Общо',
+    videoSumTitle: 'Видео',
     otherSumTitle: 'Останали услуги',
-    modifiersNote: 'Експресът и отстъпката се прилагат към всяка сума поотделно.',
+    sumSubtotal: 'Сума',
     sumEmptyVideo: 'Няма избрано видео.',
-    msgVideoTotal: (t) => `Видео — общо: ${t} нето`,
-    msgOtherTotal: (t) => `Останали услуги — общо: ${t} нето`,
     msgTitle: 'Готово съобщение до клиента',
     copyBtn: 'Копирай',
     copiedToast: 'Копирано в клипборда!',
@@ -111,6 +108,15 @@ const I18N = {
     sumGratis: '0 € БЕЗПЛАТНО',
     sumBrochure: (p, cov) => `Брошура ${p} стр.${cov ? ' + корица' : ''}`,
     sumAds: 'Рекламни материали',
+    groupVideo: 'Видео',
+    groupSocial: 'Социални мрежи',
+    groupWeb: 'Уеб страници',
+    groupPrint: 'Принт',
+    sumAdsSocial: 'Социални графики',
+    sumAdsPrint: 'Плакати и печатна реклама',
+    mod6Title: 'Плакати и печатна реклама',
+    mod6Desc: 'Плакати, печатни реклами и Key Visual.',
+    sumEmptyGroup: 'Няма избрани позиции.',
     sumCampaign: (n) => `Кампания ${n} поз.`,
     sumExpress: 'Експресна изработка (+20%)',
     sumDiscount: (pct) => `Пакетна отстъпка (−${pct}%)`,
@@ -170,7 +176,7 @@ const I18N = {
   en: {
     locale: 'en-US',
     appTitle: 'Services Pricing Calculator',
-    appSubtitle: 'Video · Website · Brochures · Ads · Campaigns (EUR)',
+    appSubtitle: 'Video · Social media · Web pages · Print (EUR)',
     shareLink: 'Share link',
     printPdf: 'PDF / Print',
     tabCalc: 'Calculator',
@@ -216,8 +222,8 @@ const I18N = {
     brochureMidLinear: 'Linear (+5 €/page)',
     brochureExtraGfx: 'Extra pages above 20 with custom graphics (+7 €/page)',
     brochureCover: 'Dedicated cover graphic',
-    mod4Title: 'Advertising & Social Visuals',
-    mod4Desc: 'Posters, banners, print & online ads (single items or mini-pack).',
+    mod4Title: 'Social graphics',
+    mod4Desc: 'Single graphics, banners and multi-format visual packs for social media.',
     adsSimple: 'Single social visual / banner',
     adsStandard: 'Poster / print ad / Key Visual',
     adsPack8: 'Multi-format ad set on 1 theme (up to 8 layouts)',
@@ -233,14 +239,11 @@ const I18N = {
     projectPlaceholder: 'Project / company (optional)',
     expressLabel: 'Express turnaround (<48–72h, +20%)',
     discountLabel: 'Package discount (%)',
-    totalLabel: 'Total (excl. video)',
-    videoSumTitle: 'Video — separate quote',
-    videoTotalLabel: 'Video total',
+    totalLabel: 'Total',
+    videoSumTitle: 'Video',
     otherSumTitle: 'Other services',
-    modifiersNote: 'Express and discount apply to each total separately.',
+    sumSubtotal: 'Subtotal',
     sumEmptyVideo: 'No video selected.',
-    msgVideoTotal: (t) => `Video total: ${t} net`,
-    msgOtherTotal: (t) => `Other services total: ${t} net`,
     msgTitle: 'Ready-to-send client message',
     copyBtn: 'Copy',
     copiedToast: 'Copied to clipboard!',
@@ -265,6 +268,15 @@ const I18N = {
     sumGratis: '0 € FREE',
     sumBrochure: (p, cov) => `Brochure ${p}p${cov ? ' + cover' : ''}`,
     sumAds: 'Advertising visuals',
+    groupVideo: 'Video',
+    groupSocial: 'Social media',
+    groupWeb: 'Web pages',
+    groupPrint: 'Print',
+    sumAdsSocial: 'Social graphics',
+    sumAdsPrint: 'Posters & print ads',
+    mod6Title: 'Posters & print ads',
+    mod6Desc: 'Posters, print ads and Key Visuals.',
+    sumEmptyGroup: 'Nothing selected.',
     sumCampaign: (n) => `Campaign (${n} items)`,
     sumExpress: 'Express turnaround (+20%)',
     sumDiscount: (pct) => `Package discount (−${pct}%)`,
@@ -324,7 +336,7 @@ const I18N = {
   pl: {
     locale: 'pl-PL',
     appTitle: 'Kalkulator Wycen Usług',
-    appSubtitle: 'Wideo · Strona WWW · Broszury · Reklama · Kampanie (EUR)',
+    appSubtitle: 'Wideo · Social media · Strony WWW · Druk (EUR)',
     shareLink: 'Udostępnij link',
     printPdf: 'PDF / Drukuj',
     tabCalc: 'Kalkulator',
@@ -370,8 +382,8 @@ const I18N = {
     brochureMidLinear: 'Płynnie (+5 €/str.)',
     brochureExtraGfx: 'Dodatkowe strony >20 z grafiką (+7 €/str.)',
     brochureCover: 'Dedykowana grafika na okładkę',
-    mod4Title: 'Materiały reklamowe i Social Media',
-    mod4Desc: 'Plakaty, banery, reklamy prasowe i internetowe (pojedyncze lub pakiet).',
+    mod4Title: 'Grafiki social media',
+    mod4Desc: 'Pojedyncze grafiki, banery i pakiety kreacji do social mediów.',
     adsSimple: 'Prosta grafika SM / baner',
     adsStandard: 'Plakat / reklama prasowa / Key Visual',
     adsPack8: 'Pakiet kreacji pod 1 temat (do 8 układów/formatów)',
@@ -387,14 +399,11 @@ const I18N = {
     projectPlaceholder: 'Projekt / firma (opcjonalnie)',
     expressLabel: 'Tryb pilny Express (<48–72h, +20%)',
     discountLabel: 'Rabat pakietowy (%)',
-    totalLabel: 'Razem (bez wideo)',
-    videoSumTitle: 'Wideo — osobna wycena',
-    videoTotalLabel: 'Razem wideo',
+    totalLabel: 'Razem',
+    videoSumTitle: 'Wideo',
     otherSumTitle: 'Pozostałe usługi',
-    modifiersNote: 'Express i rabat naliczane są osobno do każdej kwoty.',
+    sumSubtotal: 'Suma',
     sumEmptyVideo: 'Nie wybrano wideo.',
-    msgVideoTotal: (t) => `Wideo razem: ${t} netto`,
-    msgOtherTotal: (t) => `Pozostałe usługi razem: ${t} netto`,
     msgTitle: 'Gotowa wiadomość do klienta',
     copyBtn: 'Kopiuj',
     copiedToast: 'Skopiowano do schowka!',
@@ -419,6 +428,15 @@ const I18N = {
     sumGratis: '0 € GRATIS',
     sumBrochure: (p, cov) => `Broszura ${p} str.${cov ? ' + okładka' : ''}`,
     sumAds: 'Materiały reklamowe',
+    groupVideo: 'Wideo',
+    groupSocial: 'Social media',
+    groupWeb: 'Strony WWW',
+    groupPrint: 'Druk',
+    sumAdsSocial: 'Grafiki social media',
+    sumAdsPrint: 'Plakaty i reklamy prasowe',
+    mod6Title: 'Plakaty i reklamy prasowe',
+    mod6Desc: 'Plakaty, reklamy prasowe i Key Visual.',
+    sumEmptyGroup: 'Nic nie wybrano.',
     sumCampaign: (n) => `Kampania ${n} poz.`,
     sumExpress: 'Tryb pilny Express (+20%)',
     sumDiscount: (pct) => `Rabat pakietowy (−${pct}%)`,
@@ -547,8 +565,9 @@ function computeQuote(s) {
   const brochureTotal = s.brochure.enabled ? Math.round(bCalc.base * bm) : 0;
 
   const am = s.ads.diff;
-  const adsBase = s.ads.simple * 30 + s.ads.standard * 60 + s.ads.pack8 * 100;
-  const adsTotal = Math.round(adsBase * am);
+  const adsSocial = Math.round((s.ads.simple * 30 + s.ads.pack8 * 100) * am);
+  const adsPrint = Math.round(s.ads.standard * 60 * am);
+  const adsTotal = adsSocial + adsPrint;
 
   const cm = s.campaign.diff;
   const cItems = Math.max(1, parseInt(s.campaign.items, 10) || 1);
@@ -560,34 +579,37 @@ function computeQuote(s) {
   const standaloneSimpleRef = cItems * Math.round(30 * cm);
   const campaignSavings = Math.max(0, standaloneSimpleRef - campaignTotal);
 
-  // Video is quoted separately: its own subtotal, express fee, discount and total.
-  const discPct = Math.min(50, Math.max(0, parseFloat(s.discountPct) || 0));
-  const settle = (subtotal) => {
-    const expressFee = s.express ? Math.round(subtotal * 0.20) : 0;
-    const beforeDiscount = subtotal + expressFee;
-    const discountAmt = discPct > 0 ? Math.round(beforeDiscount * (discPct / 100)) : 0;
-    const grandTotal = Math.max(0, beforeDiscount - discountAmt);
-    const deposit50 = Math.round(grandTotal * 0.5);
-    return { subtotal, expressFee, discountAmt, grandTotal, deposit50, final50: grandTotal - deposit50 };
+  // Four groups: 1 Video, 2 Social media, 3 Web pages, 4 Print. One overall total.
+  const groups = {
+    video: videoTotal,
+    social: adsSocial + campaignTotal,
+    web: webTotal,
+    print: brochureTotal + adsPrint
   };
-  const videoPay = settle(videoTotal);
-  const otherPay = settle(webTotal + brochureTotal + adsTotal + campaignTotal);
+  const subtotal = groups.video + groups.social + groups.web + groups.print;
+  const expressFee = s.express ? Math.round(subtotal * 0.20) : 0;
+  const beforeDiscount = subtotal + expressFee;
+  const discPct = Math.min(50, Math.max(0, parseFloat(s.discountPct) || 0));
+  const discountAmt = discPct > 0 ? Math.round(beforeDiscount * (discPct / 100)) : 0;
+  const grandTotal = Math.max(0, beforeDiscount - discountAmt);
+  const deposit50 = Math.round(grandTotal * 0.5);
+  const final50 = grandTotal - deposit50;
 
   return {
-    video: { vm, aiRate, singleBase, singleFinal, pkgStdFinal, pkgAIFinal, total: videoTotal, pay: videoPay },
+    video: { vm, aiRate, singleBase, singleFinal, pkgStdFinal, pkgAIFinal, total: videoTotal },
     web: { wm, fpFinal, subFinal, sfxFinal, total: webTotal, active: webActive },
     brochure: { bm, ...bCalc, total: brochureTotal },
-    ads: { am, total: adsTotal },
+    ads: { am, social: adsSocial, print: adsPrint, total: adsTotal },
     campaign: { cm, cItems, cMaster, cRate, total: campaignTotal, unitEff: campaignUnitEff, standaloneSimpleRef, savings: campaignSavings },
-    other: otherPay,
-    discPct
+    groups,
+    subtotal, expressFee, discPct, discountAmt, grandTotal, deposit50, final50
   };
 }
 
 function buildClientMessage(s, q) {
   const dict = t();
   const lines = [];
-  const hasAny = q.video.pay.grandTotal > 0 || q.other.grandTotal > 0 || (q.web.active && s.web.logoGratis);
+  const hasAny = q.grandTotal > 0 || (q.web.active && s.web.logoGratis);
   if (!hasAny) return dict.msgEmpty;
 
   lines.push(dict.msgGreeting(s.clientName.trim()));
@@ -605,11 +627,15 @@ function buildClientMessage(s, q) {
     if (s.video.pkgReady > 0) parts.push(dict.msgVidReady(s.video.pkgReady));
     if (s.video.pkgAI > 0) parts.push(dict.msgVidAI(s.video.pkgAI));
     lines.push(`• ${dict.sumVideo} (${parts.join(', ')}): ${fmtEur(q.video.total)}`);
-    if (q.video.pay.expressFee > 0) lines.push(dict.msgExpressLine(fmtEur(q.video.pay.expressFee)));
-    if (q.video.pay.discountAmt > 0) lines.push(dict.msgDiscountLine(q.discPct, fmtEur(q.video.pay.discountAmt)));
-    lines.push(dict.msgVideoTotal(fmtEur(q.video.pay.grandTotal)));
-    if (q.video.pay.grandTotal >= 300) lines.push(dict.msgSplit(fmtEur(q.video.pay.deposit50), fmtEur(q.video.pay.final50)));
-    lines.push('');
+  }
+
+  const sParts = [];
+  if (s.ads.simple > 0) sParts.push(dict.msgAdsSimple(s.ads.simple));
+  if (s.ads.pack8 > 0) sParts.push(dict.msgAdsPack(s.ads.pack8));
+  if (q.ads.social > 0) lines.push(`• ${dict.sumAdsSocial} (${sParts.join(', ')}): ${fmtEur(q.ads.social)}`);
+
+  if (s.campaign.enabled) {
+    lines.push(dict.msgCampaignLine(q.campaign.cItems, fmtUnit(q.campaign.unitEff), fmtEur(q.campaign.total)));
   }
 
   if (q.web.active) {
@@ -626,23 +652,15 @@ function buildClientMessage(s, q) {
     lines.push(`• ${dict.msgBrochureTitle} (${q.brochure.P} ${dict.msgPages}${cov}): ${fmtEur(q.brochure.total)}`);
   }
 
-  if (q.ads.total > 0) {
-    const aParts = [];
-    if (s.ads.simple > 0) aParts.push(dict.msgAdsSimple(s.ads.simple));
-    if (s.ads.standard > 0) aParts.push(dict.msgAdsStd(s.ads.standard));
-    if (s.ads.pack8 > 0) aParts.push(dict.msgAdsPack(s.ads.pack8));
-    lines.push(`• ${dict.sumAds} (${aParts.join(', ')}): ${fmtEur(q.ads.total)}`);
-  }
+  if (q.ads.print > 0) lines.push(`• ${dict.sumAdsPrint} (${dict.msgAdsStd(s.ads.standard)}): ${fmtEur(q.ads.print)}`);
 
-  if (s.campaign.enabled) {
-    lines.push(dict.msgCampaignLine(q.campaign.cItems, fmtUnit(q.campaign.unitEff), fmtEur(q.campaign.total)));
-  }
+  if (q.expressFee > 0) lines.push(dict.msgExpressLine(fmtEur(q.expressFee)));
+  if (q.discountAmt > 0) lines.push(dict.msgDiscountLine(q.discPct, fmtEur(q.discountAmt)));
 
-  if (q.other.grandTotal > 0 || (q.web.active && s.web.logoGratis)) {
-    if (q.other.expressFee > 0) lines.push(dict.msgExpressLine(fmtEur(q.other.expressFee)));
-    if (q.other.discountAmt > 0) lines.push(dict.msgDiscountLine(q.discPct, fmtEur(q.other.discountAmt)));
-    lines.push(q.video.total > 0 ? dict.msgOtherTotal(fmtEur(q.other.grandTotal)) : dict.msgTotal(fmtEur(q.other.grandTotal)));
-    if (q.other.grandTotal >= 300) lines.push(dict.msgSplit(fmtEur(q.other.deposit50), fmtEur(q.other.final50)));
+  lines.push('');
+  lines.push(dict.msgTotal(fmtEur(q.grandTotal)));
+  if (q.grandTotal >= 300) {
+    lines.push(dict.msgSplit(fmtEur(q.deposit50), fmtEur(q.final50)));
   }
   lines.push('');
   lines.push(dict.msgOutro);
@@ -744,51 +762,46 @@ function render() {
   setPill('mod-total-video', q.video.total);
   setPill('mod-total-web', q.web.total);
   setPill('mod-total-brochure', q.brochure.total);
-  setPill('mod-total-ads', q.ads.total);
+  setPill('mod-total-ads', q.ads.social);
+  setPill('mod-total-print-ads', q.ads.print);
   setPill('mod-total-campaign', q.campaign.total);
 
   // Mini difficulty buttons
   ['video', 'web', 'brochure', 'ads', 'campaign'].forEach((mod) => {
-    const container = document.querySelector(`.mini-diff[data-mod="${mod}"]`);
-    if (!container) return;
-    const buttons = container.querySelectorAll('button');
-    buttons[0].classList.toggle('active', state[mod].diff === 1);
-    buttons[1].classList.toggle('active', state[mod].diff === 1.25);
-    buttons[2].classList.toggle('active', state[mod].diff === 1.5);
+    document.querySelectorAll(`.mini-diff[data-mod="${mod}"]`).forEach((container) => {
+      const buttons = container.querySelectorAll('button');
+      buttons[0].classList.toggle('active', state[mod].diff === 1);
+      buttons[1].classList.toggle('active', state[mod].diff === 1.25);
+      buttons[2].classList.toggle('active', state[mod].diff === 1.5);
+    });
   });
 
-  // Summary lines: video is a separate quote, everything else is summed apart
-  const settleLines = (pay) => {
-    const out = [];
-    if (pay.expressFee > 0) out.push(`<div class="sum-line muted"><span>${dict.sumExpress}</span><strong>+${fmtEur(pay.expressFee)}</strong></div>`);
-    if (pay.discountAmt > 0) out.push(`<div class="sum-line gratis"><span>${dict.sumDiscount(q.discPct)}</span><strong>−${fmtEur(pay.discountAmt)}</strong></div>`);
-    return out;
-  };
-
-  const vidHtml = [];
-  if (q.video.total > 0) {
-    vidHtml.push(`<div class="sum-line"><span>${dict.sumVideo} (×${q.video.vm})</span><strong>${fmtEur(q.video.total)}</strong></div>`);
-    vidHtml.push(...settleLines(q.video.pay));
-  }
-  document.getElementById('video-summary-lines').innerHTML = vidHtml.length ? vidHtml.join('') : `<div class="sum-empty">${dict.sumEmptyVideo}</div>`;
-  document.getElementById('video-total').textContent = fmtEur(q.video.pay.grandTotal);
-  document.getElementById('video-split').textContent = q.video.pay.grandTotal > 0 ? dict.splitText(fmtEur(q.video.pay.deposit50), fmtEur(q.video.pay.final50)) : '';
-
-  const sumEl = document.getElementById('summary-lines');
-  const itemsHtml = [];
+  // Summary: four groups (1 Video, 2 Social media, 3 Web pages, 4 Print), one overall total
+  const L = (label, v) => `<div class="sum-line"><span>${label}</span><strong>${fmtEur(v)}</strong></div>`;
+  const subLine = (v) => `<div class="sum-line subtotal"><span>${dict.sumSubtotal}</span><strong>${fmtEur(v)}</strong></div>`;
+  const blocks = { video: [], social: [], web: [], print: [] };
+  if (q.video.total > 0) blocks.video.push(L(`${dict.sumVideo} (×${q.video.vm})`, q.video.total));
+  if (q.ads.social > 0) blocks.social.push(L(`${dict.sumAdsSocial} (×${q.ads.am})`, q.ads.social));
+  if (state.campaign.enabled) blocks.social.push(L(`${dict.sumCampaign(q.campaign.cItems)} (×${q.campaign.cm})`, q.campaign.total));
   if (q.web.active) {
-    itemsHtml.push(`<div class="sum-line"><span>${dict.sumWeb} (×${q.web.wm})</span><strong>${fmtEur(q.web.total)}</strong></div>`);
-    if (state.web.logoGratis) itemsHtml.push(`<div class="sum-line gratis"><span>${dict.sumLogo}</span><strong>${dict.sumGratis}</strong></div>`);
+    blocks.web.push(L(`${dict.sumWeb} (×${q.web.wm})`, q.web.total));
+    if (state.web.logoGratis) blocks.web.push(`<div class="sum-line gratis"><span>${dict.sumLogo}</span><strong>${dict.sumGratis}</strong></div>`);
   }
-  if (state.brochure.enabled) itemsHtml.push(`<div class="sum-line"><span>${dict.sumBrochure(q.brochure.P, state.brochure.cover)} (×${q.brochure.bm})</span><strong>${fmtEur(q.brochure.total)}</strong></div>`);
-  if (q.ads.total > 0) itemsHtml.push(`<div class="sum-line"><span>${dict.sumAds} (×${q.ads.am})</span><strong>${fmtEur(q.ads.total)}</strong></div>`);
-  if (state.campaign.enabled) itemsHtml.push(`<div class="sum-line"><span>${dict.sumCampaign(q.campaign.cItems)} (×${q.campaign.cm})</span><strong>${fmtEur(q.campaign.total)}</strong></div>`);
-  if (q.other.subtotal > 0) itemsHtml.push(...settleLines(q.other));
+  if (state.brochure.enabled) blocks.print.push(L(`${dict.sumBrochure(q.brochure.P, state.brochure.cover)} (×${q.brochure.bm})`, q.brochure.total));
+  if (q.ads.print > 0) blocks.print.push(L(`${dict.sumAdsPrint} (×${q.ads.am})`, q.ads.print));
+  Object.keys(blocks).forEach((k) => {
+    document.getElementById(`${k}-summary-lines`).innerHTML = blocks[k].length ? blocks[k].join('') : `<div class="sum-empty">${dict.sumEmptyGroup}</div>`;
+    document.getElementById(`${k}-subtotal`).innerHTML = q.groups[k] > 0 ? subLine(q.groups[k]) : '';
+  });
 
-  sumEl.innerHTML = itemsHtml.length ? itemsHtml.join('') : `<div class="sum-empty">${dict.sumEmpty}</div>`;
+  const modEl = document.getElementById('summary-mod-lines');
+  const modHtml = [];
+  if (q.expressFee > 0) modHtml.push(`<div class="sum-line muted"><span>${dict.sumExpress}</span><strong>+${fmtEur(q.expressFee)}</strong></div>`);
+  if (q.discountAmt > 0) modHtml.push(`<div class="sum-line gratis"><span>${dict.sumDiscount(q.discPct)}</span><strong>−${fmtEur(q.discountAmt)}</strong></div>`);
+  modEl.innerHTML = modHtml.join('');
 
-  document.getElementById('grand-total').textContent = fmtEur(q.other.grandTotal);
-  document.getElementById('total-split').textContent = q.other.grandTotal > 0 ? dict.splitText(fmtEur(q.other.deposit50), fmtEur(q.other.final50)) : '';
+  document.getElementById('grand-total').textContent = fmtEur(q.grandTotal);
+  document.getElementById('total-split').textContent = dict.splitText(fmtEur(q.deposit50), fmtEur(q.final50));
   document.getElementById('msg-output').value = buildClientMessage(state, q);
 }
 
