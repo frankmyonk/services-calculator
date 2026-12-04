@@ -21,12 +21,6 @@ const I18N = {
     printPdf: 'PDF / Печат',
     tabCalc: 'Калкулатор',
     tabRules: 'Ценоразпис и правила',
-    presetsLabel: 'Бързи шаблони:',
-    presetStarter: 'Видео + Социални',
-    presetWebVideo: 'Уебсайт + Видео',
-    presetBrochure: 'Брошура 20 стр.',
-    presetCampaign: 'Кампания 25 поз.',
-    presetReset: 'Изчисти',
     globalDiffTitle: 'Ниво на сложност на проекта',
     globalDiffDesc: 'Прилага се глобално към всички модули (всеки модул може да се променя и индивидуално).',
     diff1Title: 'Ниво 1 · Стандарт',
@@ -83,14 +77,12 @@ const I18N = {
     videoSumTitle: 'Видео',
     otherSumTitle: 'Останали услуги',
     sumSubtotal: 'Сума',
-    sumEmptyVideo: 'Няма избрано видео.',
     msgTitle: 'Готово съобщение до клиента',
     copyBtn: 'Копирай',
     copiedToast: 'Копирано в клипборда!',
     linkCopiedToast: 'Линкът към офертата е копиран!',
     footerNote: 'Всички суми са в EUR (нето). Окончателната оферта се потвърждава след преглед на изходните материали.',
     perUnit: '/ бр.',
-    sumEmpty: 'Избери услуги отляво или използвай някой от бързите шаблони горе.',
     splitText: (d, f) => `Опционално плащане 50/50: ${d} при старт · ${f} при предаване`,
     videoHint: (base, save) =>
       `<strong>Съвет за оптимизация:</strong> избраните единични клипове са с базова цена <strong>${base}</strong>. Ако са от един и същ материал, мултиформатният пакет (<strong>60 €</strong> преформатиране или <strong>100 €</strong> монтаж от нулата) спестява поне ${save}.`,
@@ -181,12 +173,6 @@ const I18N = {
     printPdf: 'PDF / Print',
     tabCalc: 'Calculator',
     tabRules: 'Rate Card & Rules',
-    presetsLabel: 'Quick presets:',
-    presetStarter: 'Video + Social',
-    presetWebVideo: 'Website + Video',
-    presetBrochure: 'Brochure 20p',
-    presetCampaign: 'Campaign 25 items',
-    presetReset: 'Reset',
     globalDiffTitle: 'Project complexity level',
     globalDiffDesc: 'Applies globally to all modules (each module can also be adjusted individually).',
     diff1Title: 'Level 1 · Standard',
@@ -243,14 +229,12 @@ const I18N = {
     videoSumTitle: 'Video',
     otherSumTitle: 'Other services',
     sumSubtotal: 'Subtotal',
-    sumEmptyVideo: 'No video selected.',
     msgTitle: 'Ready-to-send client message',
     copyBtn: 'Copy',
     copiedToast: 'Copied to clipboard!',
     linkCopiedToast: 'Shareable quote link copied!',
     footerNote: 'All amounts are in EUR (net). Final quote is confirmed after reviewing source materials.',
     perUnit: '/ item',
-    sumEmpty: 'Select items on the left or choose one of the quick presets above.',
     splitText: (d, f) => `Optional 50/50 split: ${d} kickoff · ${f} delivery`,
     videoHint: (base, save) =>
       `<strong>Optimization tip:</strong> selected standalone cuts cost <strong>${base}</strong> base. If they share the same source footage, a multi-format package (<strong>60 €</strong> reformat or <strong>100 €</strong> new edit) saves at least ${save}.`,
@@ -341,12 +325,6 @@ const I18N = {
     printPdf: 'PDF / Drukuj',
     tabCalc: 'Kalkulator',
     tabRules: 'Cennik i zasady',
-    presetsLabel: 'Szybkie presety:',
-    presetStarter: 'Wideo + Social',
-    presetWebVideo: 'Strona + Wideo',
-    presetBrochure: 'Broszura 20 str.',
-    presetCampaign: 'Kampania 25 poz.',
-    presetReset: 'Wyczyść',
     globalDiffTitle: 'Poziom trudności projektu',
     globalDiffDesc: 'Stosowany globalnie do wszystkich modułów (każdy moduł można zmienić osobno).',
     diff1Title: 'Poziom 1 · Standard',
@@ -403,14 +381,12 @@ const I18N = {
     videoSumTitle: 'Wideo',
     otherSumTitle: 'Pozostałe usługi',
     sumSubtotal: 'Suma',
-    sumEmptyVideo: 'Nie wybrano wideo.',
     msgTitle: 'Gotowa wiadomość do klienta',
     copyBtn: 'Kopiuj',
     copiedToast: 'Skopiowano do schowka!',
     linkCopiedToast: 'Link do wyceny skopiowany!',
     footerNote: 'Wszystkie kwoty w EUR (netto). Ostateczna wycena potwierdzana po przeglądzie materiałów.',
     perUnit: '/ szt.',
-    sumEmpty: 'Wybierz pozycje po lewej lub kliknij jeden z szybkich presetów powyżej.',
     splitText: (d, f) => `Opcjonalny podział 50/50: ${d} start · ${f} odbiór`,
     videoHint: (base, save) =>
       `<strong>Wskazówka optymalizacyjna:</strong> pojedyncze cięcia kosztują bazowo <strong>${base}</strong>. Jeśli dotyczą tego samego materiału, pakiet wieloformatowy (<strong>60 €</strong> przeformatowanie lub <strong>100 €</strong> montaż od nowa) obniża koszt o min. ${save}.`,
@@ -950,30 +926,6 @@ function resetModules() {
   state.brochure = { enabled: false, diff: 1, pages: 20, midMode: 'tier', cover: true, extraGfxPages: 0 };
   state.ads = { diff: 1, simple: 0, standard: 0, pack8: 0 };
   state.campaign = { enabled: false, diff: 1, items: 25, masterFee: 100, unitRate: 12 };
-}
-
-function applyPreset(name) {
-  resetModules();
-  if (name === 'starter') {
-    state.video.pkgReady = 1;
-    state.ads.pack8 = 1;
-  } else if (name === 'webVideo') {
-    state.web.frontpage = true;
-    state.web.subpages = 5;
-    state.web.sfx = true;
-    state.video.pkgReady = 1;
-  } else if (name === 'brochure20') {
-    state.brochure.enabled = true;
-    state.brochure.pages = 20;
-    state.brochure.cover = true;
-  } else if (name === 'campaign25') {
-    state.campaign.enabled = true;
-    state.campaign.items = 25;
-    state.campaign.masterFee = 100;
-    state.campaign.unitRate = 12;
-  }
-  syncInputsFromState();
-  render();
 }
 
 function switchTab(tab) {
